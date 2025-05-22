@@ -1,0 +1,51 @@
+﻿<!-- GameMainPage.xaml -->
+<Page x:Class="SpotDifferenceGame.GameUI.GameMainPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:ui="clr-namespace:SpotDifferenceGame.UIComponents"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d"
+             d:DesignHeight="380" d:DesignWidth="500">
+
+    <Grid Margin="20">
+
+        <!-- Row Definitions -->
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Title -->
+        <TextBlock Grid.Row="0"
+                   Text="Spot the Difference Game"
+                   FontSize="32"
+                   Foreground="BurlyWood"
+                   FontWeight="Bold"
+                   HorizontalAlignment="Center"
+                   Margin="0,20,0,20"/>
+
+        <!-- Game Options Layout -->
+        <Grid Grid.Row="2">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- Game Mode Panel -->
+            <ui:GameModePanel Grid.Column="0" VerticalAlignment="Top"/>
+
+            <!-- Level Selector Panel -->
+            <ui:LevelSelectorPanel Grid.Column="1" VerticalAlignment="Top"/>
+        </Grid>
+        <Button Content="Start Game" 
+            Click="OnStartGameClick" 
+            HorizontalAlignment="Center" 
+            VerticalAlignment="Bottom"
+            Grid.Row="2"
+            FontSize="20"
+            Background="BurlyWood"
+            Foreground="Black" Margin="0,0,0,0"/>
+    </Grid>
+</Page>
