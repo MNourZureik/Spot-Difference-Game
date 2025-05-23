@@ -13,5 +13,12 @@ namespace SpotDifferenceGame
     /// </summary>
     public partial class App : Application
     {
+        protected override void OnStartup(StartupEventArgs e)
+        {
+            base.OnStartup(e);
+
+            // Enable pack URIs
+            Uri uri = new Uri("pack://application:,,,/");
+        }
     }
 }

@@ -4,17 +4,17 @@
 winexe
 C#
 .cs
-D:\SpotDifferenceGame\SpotDifferenceGame\obj\Debug\
+D:\Spot-Difference-Project\obj\Debug\
 SpotDifferenceGame
 none
 false
 DEBUG;TRACE
-D:\SpotDifferenceGame\SpotDifferenceGame\App.xaml
-7271755953
+D:\Spot-Difference-Project\App.xaml
+101197675220
 
-14-1135977089
+17435512763
 13-1505183044
-GameUI\GameMainPage.xaml;GameUI\GameStartPage.xaml;MainWindow.xaml;Resources\Styles\AppStyle.xaml;UIComponents\CustomMessageBox.xaml;UIComponents\GameModePanel.xaml;UIComponents\LevelSelectorPanel.xaml;
+GameUI\CustomSetupPage.xaml;GameUI\GameMainPage.xaml;GameUI\GameStartPage.xaml;MainWindow.xaml;resources\Styles\AppStyle.xaml;UIComponents\CustomMessageBox.xaml;UIComponents\GameInfoPanel.xaml;UIComponents\GameModePanel.xaml;UIComponents\ImagePairControl.xaml;UIComponents\LevelSelectorPanel.xaml;
 
 False
 

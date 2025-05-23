@@ -7,8 +7,8 @@
              mc:Ignorable="d">
 
     <StackPanel Margin="10">
-        <TextBlock Text="Game Mode" FontSize="18" FontWeight="SemiBold" Margin="0,0,0,10"/>
-        <RadioButton Name="Timer" Content="Timer Mode" GroupName="GameModes" Click="onModeClick" Margin="0,5"/>
-        <RadioButton Name="Attempts" Content="Attempts Mode" GroupName="GameModes" Click="onModeClick" Margin="0,5"/>
+        <TextBlock Text="Game Mode" FontSize="40" FontWeight="SemiBold" Margin="0,0,0,10"/>
+        <RadioButton FontSize="22"  VerticalContentAlignment="Center" Name="Timer" Content="Timer Mode" GroupName="GameModes" Click="onModeClick" Margin="0,5"/>
+        <RadioButton FontSize="22"  VerticalContentAlignment="Center" Name="Attempts" Content="Attempts Mode" GroupName="GameModes" Click="onModeClick" Margin="0,5"/>
     </StackPanel>
 </UserControl>

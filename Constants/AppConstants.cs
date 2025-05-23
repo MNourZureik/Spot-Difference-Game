@@ -9,15 +9,11 @@ namespace SpotDifferenceGame.Constants
 {
     public static class AppConstants
     {
-        public const string baseUrl = "/Resources/Images/";
-
-
         public static readonly Dictionary<DifficultyLevelsEnum, List<string>> Images = new Dictionary<DifficultyLevelsEnum, List<string>>
         {
-            // enter the images manualy :
-            { DifficultyLevelsEnum.Easy, new List<string> { $"{baseUrl}easy1.png", $"{baseUrl}easy2.png" } },
-            { DifficultyLevelsEnum.Medium, new List<string>  { $"{baseUrl}medium1.png", $"{baseUrl}medium2.png" } },
-            { DifficultyLevelsEnum.Hard, new List<string>  { $"{baseUrl}hard1.png", $"{baseUrl}hard2.png" } },
+            { DifficultyLevelsEnum.Easy, new List<string> { "/resources/images/easy1.jpg", "/resources/images/easy2.jpg" } },
+            { DifficultyLevelsEnum.Medium, new List<string> { "/Resources/Images/medium1.png", "/Resources/Images/medium2.png" } },
+            { DifficultyLevelsEnum.Hard, new List<string> { "/Resources/Images/hard1.png", "/Resources/Images/hard2.png" } },
         };
 
     }

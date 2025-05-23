@@ -56,7 +56,24 @@ namespace SpotDifferenceGame.GameUI
         private void NavigateToGameStartPage(GameModesEnum? mode, DifficultyLevelsEnum? level)
         {
             Frame frame = (Frame)Application.Current.MainWindow.Content;
-            _ = frame.Navigate(new GameStartPage(mode, level));
+
+            if (frame == null)
+                return;
+
+            switch (level)
+            {
+                case DifficultyLevelsEnum.Easy:
+                case DifficultyLevelsEnum.Medium:
+                case DifficultyLevelsEnum.Hard:
+                    frame.Navigate(new GameStartPage(mode, level , "" , ""));
+                    break;
+                case DifficultyLevelsEnum.Custom:
+                    frame.Navigate(new CustomSetupPage(mode , level));
+                    break;
+                default:
+                    MessageBox.Show("Please select a difficulty level.");
+                    break;
+            }
         }
 
         private T FindVisualChild<T>(DependencyObject parent) where T : DependencyObject

@@ -2,7 +2,7 @@
 <Window x:Class="SpotDifferenceGame.MainWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="Spot Difference Game" Height="380" Width="500" WindowStartupLocation="CenterScreen">
+        Title="Spot Difference Game" Height="700" Width="1200" WindowStartupLocation="CenterScreen">
 
     <Frame Name="MainFrame" NavigationUIVisibility="Hidden" Source=""/>
 </Window>

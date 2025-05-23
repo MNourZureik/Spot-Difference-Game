@@ -6,7 +6,7 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              mc:Ignorable="d"
-             d:DesignHeight="380" d:DesignWidth="500">
+             d:DesignHeight="700" d:DesignWidth="1200">
 
     <Grid Margin="20">
 
@@ -20,11 +20,11 @@
         <!-- Title -->
         <TextBlock Grid.Row="0"
                    Text="Spot the Difference Game"
-                   FontSize="32"
+                   FontSize="50"
                    Foreground="BurlyWood"
                    FontWeight="Bold"
                    HorizontalAlignment="Center"
-                   Margin="0,20,0,20"/>
+                   Margin="0,20,0,70"/>
 
         <!-- Game Options Layout -->
         <Grid Grid.Row="2">
@@ -34,18 +34,20 @@
             </Grid.ColumnDefinitions>
 
             <!-- Game Mode Panel -->
-            <ui:GameModePanel Grid.Column="0" VerticalAlignment="Top"/>
+            <ui:GameModePanel Grid.Column="0" HorizontalAlignment="Center" VerticalAlignment="Top"/>
 
             <!-- Level Selector Panel -->
             <ui:LevelSelectorPanel Grid.Column="1" VerticalAlignment="Top"/>
         </Grid>
-        <Button Content="Start Game" 
+        <Grid Grid.Row="2">
+            <Button Content="Start Game" 
             Click="OnStartGameClick" 
             HorizontalAlignment="Center" 
-            VerticalAlignment="Bottom"
-            Grid.Row="2"
-            FontSize="20"
+            VerticalAlignment="Center"
+            FontSize="50"
             Background="BurlyWood"
-            Foreground="Black" Margin="0,0,0,0"/>
+            Foreground="Black" Margin="0,300,0,0"/>
+        </Grid>
+      
     </Grid>
 </Page>
