@@ -10,11 +10,11 @@ none
 false
 DEBUG;TRACE
 D:\Spot-Difference-Project\App.xaml
-101197675220
+8761200292
 
-161277872130
-13-1505183044
-GameUI\CustomSetupPage.xaml;GameUI\GameMainPage.xaml;GameUI\GameStartPage.xaml;MainWindow.xaml;resources\Styles\AppStyle.xaml;UIComponents\CustomMessageBox.xaml;UIComponents\GameInfoPanel.xaml;UIComponents\GameModePanel.xaml;UIComponents\ImagePairControl.xaml;UIComponents\LevelSelectorPanel.xaml;
+16-1018162356
+1411894116049
+GameUI\CustomSetupPage.xaml;GameUI\GameMainPage.xaml;GameUI\GameOverPage.xaml;GameUI\GameStartPage.xaml;MainWindow.xaml;resources\Styles\AppStyle.xaml;UIComponents\GameModePanel.xaml;UIComponents\LevelSelectorPanel.xaml;
 
 False
 

@@ -8,7 +8,7 @@ using SpotDifferenceGame.Colors;
 
 namespace SpotDifferenceGame.Algorithms
 {
-    internal class Algorithm
+    public class Algorithm
     {
         private readonly Bitmap _img1, _img2;
         private readonly bool[,] _visited, _diffMap;

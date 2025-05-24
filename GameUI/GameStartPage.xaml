@@ -5,10 +5,53 @@
       Title="GameStartPage">
 
     <Grid>
-        <!-- Info Panel -->
-        <local:GameInfoPanel x:Name="gameInfoPanel" Margin="20"/>
+        <!-- Game Info Bar -->
+        <Grid x:Name="GameInfoBar" Grid.Row="0" HorizontalAlignment="Center">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
 
-        <!-- Image Pair Below -->
-        <local:ImagePairControl x:Name="imagePairControl" />
+            <!-- Level -->
+            <TextBlock Grid.Column="0" Text="Level :" FontWeight="Bold" FontSize="35" Margin="5,0"/>
+            <TextBlock Grid.Column="1" x:Name="txtLevel" FontSize="35" FontWeight="Bold" Margin="5,0"/>
+
+            <!-- Diffs -->
+            <TextBlock Grid.Column="2" Text="    Diffs :" FontWeight="Bold" FontSize="35" Margin="10,0,5,0"/>
+            <TextBlock Grid.Column="3" x:Name="txtDiffs" FontSize="35" FontWeight="Bold" Margin="5,0"/>
+
+            <!-- Time or Attempts -->
+            <TextBlock Grid.Column="4" x:Name="txtTimeOrAttemptsLabel" Text=" : " FontWeight="Bold" FontSize="35" Margin="10,0,5,0"/>
+            <TextBlock Grid.Column="5" x:Name="txtTimeOrAttempts" 
+                       FontSize="35" 
+                       FontWeight="Bold" 
+                       Margin="5,0"/>
+        </Grid>
+
+        <!-- Image Pair -->
+        <Grid Grid.Row="1" Width="1100" Height="600" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="0,70">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="550"/>
+                <ColumnDefinition Width="550"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- Left Image -->
+            <Image x:Name="leftImage" 
+                   Grid.Column="0"
+                   Stretch="Uniform"
+                   Margin="10"
+                   MouseLeftButtonDown="OnImageClick"/>
+
+            <!-- Right Image -->
+            <Image x:Name="rightImage" 
+                   Grid.Column="1"
+                   Stretch="Uniform"
+                   Margin="10"
+                   MouseLeftButtonDown="OnImageClick"/>
+        </Grid>
     </Grid>
 </Page>

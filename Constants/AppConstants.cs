@@ -11,9 +11,9 @@ namespace SpotDifferenceGame.Constants
     {
         public static readonly Dictionary<DifficultyLevelsEnum, List<string>> Images = new Dictionary<DifficultyLevelsEnum, List<string>>
         {
-            { DifficultyLevelsEnum.Easy, new List<string> { "/resources/images/easy1.jpg", "/resources/images/easy2.jpg" } },
-            { DifficultyLevelsEnum.Medium, new List<string> { "/Resources/Images/medium1.png", "/Resources/Images/medium2.png" } },
-            { DifficultyLevelsEnum.Hard, new List<string> { "/Resources/Images/hard1.png", "/Resources/Images/hard2.png" } },
+            { DifficultyLevelsEnum.Easy, new List<string> { "/resources/assets/1/main.jpg", "/resources/assets/1/copy.jpg" } },
+            { DifficultyLevelsEnum.Medium, new List<string> { "/Resources/assets/2/main.jpg", "/Resources/assets/2/copy.jpg" } },
+            { DifficultyLevelsEnum.Hard, new List<string> { "/Resources/assets/3/main.jpg", "/Resources/assets/3/copy.jpg" } },
         };
 
     }
