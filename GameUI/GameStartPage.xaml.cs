@@ -220,7 +220,7 @@ namespace SpotDifferenceGame.GameUI
                 frame.Navigate(new GameOverPage("You Win !"));
             }
 
-            if (_remainingAttempts <= 0 || _timeLeft <= 0)
+            else if (_remainingAttempts <= 0 || _timeLeft <= 0)
             {
                 frame.Navigate(new GameOverPage("You Lose !"));
             }
