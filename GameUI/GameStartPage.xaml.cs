@@ -1,6 +1,7 @@
 ﻿using SpotDifferenceGame.Algorithms;
 using SpotDifferenceGame.Constants;
 using SpotDifferenceGame.Enums;
+using SpotDifferenceGame.Utils;
 using System;
 using System.Drawing;
 using System.Drawing.Imaging;
@@ -27,6 +28,9 @@ namespace SpotDifferenceGame.GameUI
         public Algorithm _algorithm;
         private Bitmap _workingImg1;
         private Bitmap _workingImg2;
+        private UiSoundPlayer _uiSoundPlayer;
+        private Graphics _graphics;
+        private Bitmap _canvas ;
 
         public GameModesEnum? Mode
         {
@@ -58,7 +62,9 @@ namespace SpotDifferenceGame.GameUI
             Level = level;
             firstPath = firstImagePath;
             secondPath = secondImagePath;
-
+            _uiSoundPlayer = new UiSoundPlayer ( AppConstants.voices["success"] , AppConstants.voices["wrong"] , AppConstants.voices["tick"] );
+            _canvas = new Bitmap(600, 450);
+            _graphics = Graphics.FromImage(_canvas);
             if (Level == DifficultyLevelsEnum.Custom)
                 LoadFromCustomPaths();
             else
@@ -184,6 +190,7 @@ namespace SpotDifferenceGame.GameUI
                     _timer.Interval = TimeSpan.FromSeconds(1);
                     _timer.Tick += Timer_Tick;
                     _timer.Start();
+                    _uiSoundPlayer.StartTick();
                 }
                 else if (Mode == GameModesEnum.AttemptsNumberMode)
                 {
@@ -193,7 +200,7 @@ namespace SpotDifferenceGame.GameUI
             }
             else txtDiffs.Text = "custom diffs";
         }
-        
+            
         private void Timer_Tick(object sender, EventArgs e)
         {
             if (_timeLeft > 0)
@@ -202,6 +209,10 @@ namespace SpotDifferenceGame.GameUI
                 int minutes = _timeLeft / 60;
                 int seconds = _timeLeft % 60;
                 txtTimeOrAttempts.Text = $"  Time : {minutes}:{seconds:D2}";
+                if (_timeLeft % 40 == 0)
+                {
+                    _uiSoundPlayer.StartTick();
+                }
             }
             else
             {
@@ -337,6 +348,13 @@ namespace SpotDifferenceGame.GameUI
             // Convert pixel coordinates to integer values
             int x = (int)Math.Round(pos.X);
             int y = (int)Math.Round(pos.Y);
+            System.Drawing.Point p1 = new System.Drawing.Point();
+            p1.X = x - 3;
+            p1.Y = y - 3;
+
+            System.Drawing.Point p2 = new System.Drawing.Point();
+            p2.X = x - 3;
+            p2.Y = y - 3;
 
             // Adjust based on actual image size and control scaling if needed
 
@@ -352,7 +370,10 @@ namespace SpotDifferenceGame.GameUI
                 {
                     OnGameEnd();
                 }
+                _uiSoundPlayer.PlaySuccessAsync();
+                DifferenceHighlighter.DrawBoundingBox(_graphics , p1 , p2);
             }
+            else _uiSoundPlayer.PlayWrongAsync();
 
             if (Mode == GameModesEnum.AttemptsNumberMode)
             {

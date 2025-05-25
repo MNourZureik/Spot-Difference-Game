@@ -166,6 +166,8 @@
     <Compile Include="UIComponents\LevelSelectorPanel.xaml.cs">
       <DependentUpon>LevelSelectorPanel.xaml</DependentUpon>
     </Compile>
+    <Compile Include="Utils\DifferenceHighlighter.cs" />
+    <Compile Include="Utils\UiSoundPlayer.cs" />
     <Page Include="GameUI\CustomSetupPage.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
@@ -241,6 +243,12 @@
     <Resource Include="resources\assets\2\main.jpg" />
     <Resource Include="resources\assets\3\copy.jpg" />
     <Resource Include="resources\assets\3\main.jpg" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="resources\voices\correct.mp3" />
+    <Content Include="resources\voices\tick.mp3" />
+    <Content Include="resources\voices\tick2.mp3" />
+    <Content Include="resources\voices\wrong.mp3" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>
