@@ -5,7 +5,7 @@ namespace SpotDifferenceGame.Constants
 {
     public static class AppConstants
     {
-        private static readonly string baseURL = "D:\\Spot-Difference-Project\\";
+        private static readonly string relativePath = "../../";
 
         public static readonly Dictionary<DifficultyLevelsEnum, List<string>> Images = new Dictionary<DifficultyLevelsEnum, List<string>>
         {
@@ -16,9 +16,9 @@ namespace SpotDifferenceGame.Constants
 
         public static readonly Dictionary<string, string> voices = new Dictionary<string, string>
         {
-            {"success", $"{baseURL}resources\\voices\\correct.mp3"},
-            {"wrong", $"{baseURL}resources\\voices\\wrong.mp3"},
-            {"tick", $"{baseURL}resources\\voices\\tick2.mp3"},
+            {"success", $"{relativePath}resources/voices/correct.mp3"},
+            {"wrong", $"{relativePath}resources/voices/wrong.mp3"},
+            {"tick", $"{relativePath}resources/voices/tick2.mp3"},
         };
     }
 }
