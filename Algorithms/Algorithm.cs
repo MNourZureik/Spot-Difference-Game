@@ -153,7 +153,8 @@ namespace SpotDifferenceGame.Algorithms
             var pts = Regions[regionId];
             if (pts.Count < 3) return;
 
-            var hull = ConvexHull(pts);
+            //var hull = ConvexHull(pts);
+            var hull = Square(pts);
 
             // alpha = 153/255 ≈ 60%
             using (var pen = new Pen(Color.FromArgb(153, 255, 0, 0), 2))
@@ -164,6 +165,32 @@ namespace SpotDifferenceGame.Algorithms
                 using (var g2 = Graphics.FromImage(_img2))
                     g2.DrawPolygon(pen, hull.ToArray());
             }
+        }
+
+        public static List<Point> Square(List<Point> pts)
+        {
+            if (pts.Count <= 1) return pts;
+
+            var square = new List<Point>();
+            int minX,minY, maxX, maxY;
+            minX = int.MaxValue;
+            minY = int.MaxValue;
+            maxX = int.MinValue;
+            maxY = int.MinValue;
+
+            for (int i = 0; i < pts.Count; i++)
+            {
+                if (pts[i].X<minX) minX = pts[i].X;
+                if(pts[i].Y<minY) minY = pts[i].Y;
+                if (pts[i].X> maxX)maxX = pts[i].X;
+                if(pts[i].Y> maxY) maxY = pts[i].Y;
+            }
+            square.Add(new Point(minX, maxY));
+            square.Add(new Point(maxX, maxY));
+            square.Add(new Point(maxX, minY));
+            square.Add(new Point(minX, minY));
+
+            return square;
         }
 
         // Monotone‐chain convex hull (unchanged)
