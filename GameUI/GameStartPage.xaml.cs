@@ -63,8 +63,7 @@ namespace SpotDifferenceGame.GameUI
             firstPath = firstImagePath;
             secondPath = secondImagePath;
             _uiSoundPlayer = new UiSoundPlayer ( AppConstants.voices["success"] , AppConstants.voices["wrong"] , AppConstants.voices["tick"] );
-            _canvas = new Bitmap(600, 450);
-            _graphics = Graphics.FromImage(_canvas);
+            _canvas = new Bitmap(529, 350);
             if (Level == DifficultyLevelsEnum.Custom)
                 LoadFromCustomPaths();
             else
@@ -349,15 +348,14 @@ namespace SpotDifferenceGame.GameUI
             int x = (int)Math.Round(pos.X);
             int y = (int)Math.Round(pos.Y);
             System.Drawing.Point p1 = new System.Drawing.Point();
-            p1.X = x - 3;
-            p1.Y = y - 3;
+            p1.X = (int)(x - img.Height / 5);
+            p1.Y = (int)(y - img.Height / 5);
 
             System.Drawing.Point p2 = new System.Drawing.Point();
-            p2.X = x - 3;
-            p2.Y = y - 3;
+            p2.X = (int)(x + img.Height / 5);
+            p2.Y = (int)(y + img.Height / 5);
 
             // Adjust based on actual image size and control scaling if needed
-
             int space = 5; // search radius around click
             int regionId = _algorithm.RegionAt(x, y, space);
 
@@ -371,7 +369,6 @@ namespace SpotDifferenceGame.GameUI
                     OnGameEnd();
                 }
                 _uiSoundPlayer.PlaySuccessAsync();
-                DifferenceHighlighter.DrawBoundingBox(_graphics , p1 , p2);
             }
             else _uiSoundPlayer.PlayWrongAsync();
 

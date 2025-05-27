@@ -50,7 +50,7 @@ namespace SpotDifferenceGame.Algorithms
                     _diffMap[x, y] = ColorsComparison.DifferenceDeltaE(c1, c2);
                 }
             }
-
+            
             // --- 3) Flood-fill regions on that map ---
             ComputeRegions();
         }
@@ -102,9 +102,10 @@ namespace SpotDifferenceGame.Algorithms
                 var p = q.Dequeue();
                 Regions[regionId].Add(p);
 
+                int bounds = 15;
                 // 8-connected
-                for (int dx = -1; dx <= 1; dx++)
-                    for (int dy = -1; dy <= 1; dy++)
+                for (int dx = -bounds; dx <= bounds; dx++)
+                    for (int dy = -bounds; dy <= bounds; dy++)
                     {
                         int nx = p.X + dx, ny = p.Y + dy;
                         if (nx >= 0 && nx < _width &&
