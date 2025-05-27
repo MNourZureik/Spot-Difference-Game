@@ -185,10 +185,11 @@ namespace SpotDifferenceGame.Algorithms
                 if (pts[i].X> maxX)maxX = pts[i].X;
                 if(pts[i].Y> maxY) maxY = pts[i].Y;
             }
-            square.Add(new Point(minX, maxY));
-            square.Add(new Point(maxX, maxY));
-            square.Add(new Point(maxX, minY));
-            square.Add(new Point(minX, minY));
+            int margin = 5;
+            square.Add(new Point(minX- margin, maxY+ margin));
+            square.Add(new Point(maxX + margin, maxY + margin));
+            square.Add(new Point(maxX + margin, minY - margin));
+            square.Add(new Point(minX - margin, minY - margin));
 
             return square;
         }
