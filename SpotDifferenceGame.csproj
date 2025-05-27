@@ -154,8 +154,8 @@
     <Compile Include="GameUI\GameMainPage.xaml.cs">
       <DependentUpon>GameMainPage.xaml</DependentUpon>
     </Compile>
-    <Compile Include="GameUI\GameOverPage.xaml.cs">
-      <DependentUpon>GameOverPage.xaml</DependentUpon>
+    <Compile Include="GameUI\GameResultDialog.xaml.cs">
+      <DependentUpon>GameResultDialog.xaml</DependentUpon>
     </Compile>
     <Compile Include="GameUI\GameStartPage.xaml.cs">
       <DependentUpon>GameStartPage.xaml</DependentUpon>
@@ -176,7 +176,7 @@
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="GameUI\GameOverPage.xaml">
+    <Page Include="GameUI\GameResultDialog.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>

@@ -18,7 +18,7 @@ namespace SpotDifferenceGame.GameUI
 {
     public partial class GameStartPage : Page
     {
-        private DispatcherTimer _timer;
+        // private DispatcherTimer _timer;
         private int _timeLeft;
 
         private int _remainingAttempts = 0;
@@ -29,8 +29,7 @@ namespace SpotDifferenceGame.GameUI
         private Bitmap _workingImg1;
         private Bitmap _workingImg2;
         private UiSoundPlayer _uiSoundPlayer;
-        private Graphics _graphics;
-        private Bitmap _canvas ;
+        private int _diffs = -1;
 
         public GameModesEnum? Mode
         {
@@ -55,21 +54,20 @@ namespace SpotDifferenceGame.GameUI
             set => SetValue(SecondImagePathProperty, value);
         }
 
-        public GameStartPage(GameModesEnum? mode, DifficultyLevelsEnum? level , string firstImagePath, string secondImagePath)
+        public GameStartPage(GameModesEnum? mode, DifficultyLevelsEnum? level, string firstImagePath, string secondImagePath)
         {
             InitializeComponent();
             Mode = mode;
             Level = level;
             firstPath = firstImagePath;
             secondPath = secondImagePath;
-            _uiSoundPlayer = new UiSoundPlayer ( AppConstants.voices["success"] , AppConstants.voices["wrong"] , AppConstants.voices["tick"] );
-            _canvas = new Bitmap(529, 350);
+            _uiSoundPlayer = new UiSoundPlayer(AppConstants.voices["success"], AppConstants.voices["wrong"], AppConstants.voices["tick"]);
             if (Level == DifficultyLevelsEnum.Custom)
                 LoadFromCustomPaths();
             else
                 LoadImages(Level);
 
-            SetValues(Level , Mode);
+            SetValues(Level, Mode);
         }
 
 
@@ -92,7 +90,7 @@ namespace SpotDifferenceGame.GameUI
         }
 
         // Dependency Property for FirstImagePath
-        public static readonly DependencyProperty FirstImagePathProperty = DependencyProperty.Register("firstPath",typeof(string),typeof(GameStartPage),new PropertyMetadata(null, OnFirstImagePathChanged));
+        public static readonly DependencyProperty FirstImagePathProperty = DependencyProperty.Register("firstPath", typeof(string), typeof(GameStartPage), new PropertyMetadata(null, OnFirstImagePathChanged));
 
         private static void OnFirstImagePathChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
         {
@@ -100,7 +98,7 @@ namespace SpotDifferenceGame.GameUI
         }
 
         // Dependency Property for SecondImagePath
-        public static readonly DependencyProperty SecondImagePathProperty = DependencyProperty.Register("secondPath",typeof(string),typeof(GameStartPage),new PropertyMetadata(null, OnSecondImagePathChanged));
+        public static readonly DependencyProperty SecondImagePathProperty = DependencyProperty.Register("secondPath", typeof(string), typeof(GameStartPage), new PropertyMetadata(null, OnSecondImagePathChanged));
 
         private static void OnSecondImagePathChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
         {
@@ -109,16 +107,17 @@ namespace SpotDifferenceGame.GameUI
 
 
         /// /////////////////////////////////////////////////////////////////////////////////////////////////////////////
-       
+
 
 
         void initialClickingData(Bitmap img1, Bitmap img2)
         {
             _algorithm = new Algorithm(img1, img2);
+            _diffs = _algorithm.Regions.Count;
             _workingImg1 = img1;
             _workingImg2 = img2;
         }
-        
+
         private void LoadImages(DifficultyLevelsEnum? level)
         {
             if (!level.HasValue || level == DifficultyLevelsEnum.Custom)
@@ -169,70 +168,92 @@ namespace SpotDifferenceGame.GameUI
             }
         }
 
+        private bool _isTimerRunning;
+        private const double FramesPerSecond = 60.0;
+        private DateTime _lastFrameTime;
+
+
         public void SetValues(DifficultyLevelsEnum? level, GameModesEnum? mode)
         {
             txtLevel.Text = level.Value.ToString();
-            if (DifficultyLevelsEnum.Custom != level)
+            _remainingDiffs = GetDiffCount(Level.Value);
+            txtDiffs.Text = _remainingDiffs.ToString();
+
+            if (Mode == GameModesEnum.TimerMode)
             {
-                _remainingDiffs = GetDiffCount(Level.Value);
-                txtDiffs.Text = _remainingDiffs.ToString();
+                StartFrameBasedTimer(GetTimeLimit((DifficultyLevelsEnum)level));
+                _uiSoundPlayer.StartTick();
 
-                if (Mode == GameModesEnum.TimerMode)
-                {
-                    int time = GetTimeLimit(Level.Value);
-                    txtTimeOrAttempts.Text = $"  Time : {time} min";
-
-                    int initialTime = GetTimeLimit((DifficultyLevelsEnum)level);
-
-                    _timeLeft = initialTime * 60; // Convert minutes to seconds
-                    _timer = new DispatcherTimer();
-                    _timer.Interval = TimeSpan.FromSeconds(1);
-                    _timer.Tick += Timer_Tick;
-                    _timer.Start();
-                    _uiSoundPlayer.StartTick();
-                }
-                else if (Mode == GameModesEnum.AttemptsNumberMode)
-                {
-                    _remainingAttempts = GetAttemptLimit(Level.Value);
-                    txtTimeOrAttempts.Text = $"Attempts left : {_remainingAttempts} attempts";
-                }
             }
-            else txtDiffs.Text = "custom diffs";
-        }
-            
-        private void Timer_Tick(object sender, EventArgs e)
+            else if (Mode == GameModesEnum.AttemptsNumberMode)
+            {
+                _remainingAttempts = GetAttemptLimit(Level.Value);
+                txtTimeOrAttempts.Text = $"Attempts left : {_remainingAttempts} attempts";
+            }
+        } 
+    
+        private void StartFrameBasedTimer(int totalSeconds)
         {
-            if (_timeLeft > 0)
+            _timeLeft = totalSeconds;
+            _isTimerRunning = true;
+            _lastFrameTime = DateTime.Now;
+
+            CompositionTarget.Rendering += CompositionTarget_Rendering;
+        }
+        private void CompositionTarget_Rendering(object sender, EventArgs e)
+        {
+            if (!_isTimerRunning) return;
+
+            var now = DateTime.Now;
+            var elapsedFrames = (now - _lastFrameTime).TotalMilliseconds / (1000.0 / FramesPerSecond);
+
+            if (elapsedFrames >= 60)
             {
                 _timeLeft--;
+
+                // Reset last frame counter
+                _lastFrameTime = now;
+
+                // Update display only when needed
                 int minutes = _timeLeft / 60;
                 int seconds = _timeLeft % 60;
-                txtTimeOrAttempts.Text = $"  Time : {minutes}:{seconds:D2}";
+                txtTimeOrAttempts.Text = $"Time: {minutes}:{seconds:D2}";
+
+                // Play tick sound every 40 seconds
                 if (_timeLeft % 40 == 0)
                 {
                     _uiSoundPlayer.StartTick();
                 }
             }
-            else
-            {
-                _timer.Stop();
-                txtTimeOrAttempts.Text = "Time's up!";
-                OnGameEnd();
 
+            // Check if time is up
+            if (_timeLeft <= 0)
+            {
+                _isTimerRunning = false;
+                CompositionTarget.Rendering -= CompositionTarget_Rendering;
+                txtTimeOrAttempts.Text = "Time's up!";
+                OnGameEnd(false);
             }
         }
 
-        public void OnGameEnd()
+        private void OnGameEnd(bool isWin)
         {
-            Frame frame = (Frame)Application.Current.MainWindow.Content;
-            if (_remainingDiffs == 0)
-            {
-                frame.Navigate(new GameOverPage("You Win !"));
-            }
+            string message = isWin ? "You Win !" : "You Lose !";
 
-            else if (_remainingAttempts <= 0 || _timeLeft <= 0)
+            var resultDialog = new GameResultDialog(message);
+            bool? dialogResult = resultDialog.ShowDialog();
+
+            if (dialogResult == true && resultDialog.IsRetry)
             {
-                frame.Navigate(new GameOverPage("You Lose !"));
+                // User clicked 
+                Frame frame = (Frame)Application.Current.MainWindow.Content;
+                var gamePage = new GameMainPage();
+                frame.Navigate(gamePage);
+            }
+            else
+            {
+                // User clicked Exit
+                Application.Current.Shutdown();
             }
         }
 
@@ -264,7 +285,7 @@ namespace SpotDifferenceGame.GameUI
                 case DifficultyLevelsEnum.Easy: return 5;
                 case DifficultyLevelsEnum.Medium: return 5;
                 case DifficultyLevelsEnum.Hard: return 5;
-                default: return 0;
+                default: return _diffs;
             }
         }
 
@@ -272,10 +293,10 @@ namespace SpotDifferenceGame.GameUI
         {
             switch (level)
             {
-                case DifficultyLevelsEnum.Easy: return 1;
-                case DifficultyLevelsEnum.Medium: return 2;
-                case DifficultyLevelsEnum.Hard: return 3;
-                default: return 0;
+                case DifficultyLevelsEnum.Easy: return 60;
+                case DifficultyLevelsEnum.Medium: return 120;
+                case DifficultyLevelsEnum.Hard: return 180;
+                default: return _diffs * 15 ;
             }
         }
 
@@ -286,7 +307,7 @@ namespace SpotDifferenceGame.GameUI
                 case DifficultyLevelsEnum.Easy: return 8;
                 case DifficultyLevelsEnum.Medium: return 8;
                 case DifficultyLevelsEnum.Hard: return 8;
-                default: return 0;
+                default: return _diffs * 2;
             }
         }
 
@@ -299,7 +320,6 @@ namespace SpotDifferenceGame.GameUI
         {
             txtDiffs.Text = _remainingDiffs.ToString();
         }
-
 
         // HANDLE CLICKING :
         private void UpdateImagesWithHighlight()
@@ -363,12 +383,14 @@ namespace SpotDifferenceGame.GameUI
             {
                 UpdateImagesWithHighlight();
                 _remainingDiffs--;
+                _uiSoundPlayer.PlaySuccessAsync();
                 updateRemainingDiffs();
+                
                 if (_remainingDiffs == 0)
                 {
-                    OnGameEnd();
+                    updateRemainingAttempts();
+                    OnGameEnd(true);
                 }
-                _uiSoundPlayer.PlaySuccessAsync();
             }
             else _uiSoundPlayer.PlayWrongAsync();
 
@@ -380,7 +402,7 @@ namespace SpotDifferenceGame.GameUI
                     if (_remainingAttempts == 0)
                     {
                         updateRemainingAttempts();
-                        OnGameEnd();
+                        OnGameEnd(false);
                         return;
                     } 
                     updateRemainingAttempts();

@@ -1,0 +1,25 @@
+﻿<Window x:Class="SpotDifferenceGame.GameUI.GameResultDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Game Result" Height="250" Width="400"
+        WindowStartupLocation="CenterScreen"
+        ResizeMode="NoResize"
+        ShowInTaskbar="False"
+        Topmost="True">
+
+    <Grid Margin="20">
+        <!-- Result Text -->
+        <TextBlock x:Name="txtResultMessage"
+                   Text="You Win!" 
+                   FontSize="24"
+                   HorizontalAlignment="Center"
+                   VerticalAlignment="Top"
+                   Margin="0,20,0,0"/>
+
+        <!-- Buttons -->
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Bottom" Margin="0,80,0,20">
+            <Button Content="Retry" Width="100" Height="30" Margin="10" Click="Retry_Click"/>
+            <Button Content="Exit" Width="100" Height="30" Margin="10" Click="Exit_Click"/>
+        </StackPanel>
+    </Grid>
+</Window>
