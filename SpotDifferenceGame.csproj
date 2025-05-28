@@ -167,6 +167,7 @@
       <DependentUpon>LevelSelectorPanel.xaml</DependentUpon>
     </Compile>
     <Compile Include="Utils\DifferenceHighlighter.cs" />
+    <Compile Include="Utils\ImageProcessor.cs" />
     <Compile Include="Utils\UiSoundPlayer.cs" />
     <Page Include="GameUI\CustomSetupPage.xaml">
       <SubType>Designer</SubType>

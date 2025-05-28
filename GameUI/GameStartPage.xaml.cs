@@ -22,8 +22,10 @@ namespace SpotDifferenceGame.GameUI
         private int _timeLeft;
 
         private int _remainingAttempts = 0;
-
         private int _remainingDiffs = 0;
+
+        private static int width = 530;
+        private static int height = 350;
 
         public Algorithm _algorithm;
         private Bitmap _workingImg1;
@@ -108,10 +110,18 @@ namespace SpotDifferenceGame.GameUI
 
         /// /////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
-
+        private (Bitmap, Bitmap) compressImages(Bitmap img1, Bitmap img2)
+        {
+            return (
+                ImageProcessor.ProcessImage(img1, width, height),
+                ImageProcessor.ProcessImage(img2, width, height)
+            );
+        }
 
         void initialClickingData(Bitmap img1, Bitmap img2)
         {
+            (img1, img2) = compressImages(img1, img2);
+
             _algorithm = new Algorithm(img1, img2);
             _diffs = _algorithm.Regions.Count;
             _workingImg1 = img1;
