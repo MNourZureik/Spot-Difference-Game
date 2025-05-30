@@ -50,7 +50,7 @@ namespace SpotDifferenceGame.Algorithms
                     _diffMap[x, y] = ColorsComparison.DifferenceDeltaE(c1, c2);
                 }
             }
-            
+
             // --- 3) Flood-fill regions on that map ---
             ComputeRegions();
         }
@@ -172,7 +172,7 @@ namespace SpotDifferenceGame.Algorithms
             if (pts.Count <= 1) return pts;
 
             var square = new List<Point>();
-            int minX,minY, maxX, maxY;
+            int minX, minY, maxX, maxY;
             minX = int.MaxValue;
             minY = int.MaxValue;
             maxX = int.MinValue;
@@ -180,13 +180,13 @@ namespace SpotDifferenceGame.Algorithms
 
             for (int i = 0; i < pts.Count; i++)
             {
-                if (pts[i].X<minX) minX = pts[i].X;
-                if(pts[i].Y<minY) minY = pts[i].Y;
-                if (pts[i].X> maxX)maxX = pts[i].X;
-                if(pts[i].Y> maxY) maxY = pts[i].Y;
+                if (pts[i].X < minX) minX = pts[i].X;
+                if (pts[i].Y < minY) minY = pts[i].Y;
+                if (pts[i].X > maxX) maxX = pts[i].X;
+                if (pts[i].Y > maxY) maxY = pts[i].Y;
             }
             int margin = 5;
-            square.Add(new Point(minX- margin, maxY+ margin));
+            square.Add(new Point(minX - margin, maxY + margin));
             square.Add(new Point(maxX + margin, maxY + margin));
             square.Add(new Point(maxX + margin, minY - margin));
             square.Add(new Point(minX - margin, minY - margin));

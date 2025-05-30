@@ -5,7 +5,7 @@ namespace SpotDifferenceGame.Colors
 {
     internal class ColorsComparison
     {
-        public static bool DifferenceDeltaE(Color c1, Color c2, double threshold = 7)
+        public static bool DifferenceDeltaE(Color c1, Color c2, double threshold = 6)
         {
             var lab1 = RgbToLab(c1);
             var lab2 = RgbToLab(c2);

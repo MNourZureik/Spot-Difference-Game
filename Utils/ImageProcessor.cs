@@ -8,7 +8,7 @@ namespace SpotDifferenceGame.Utils
 {
     public class ImageProcessor
     {
-        public static Bitmap ProcessImage(Bitmap image, int maxWidth, int maxHeight, long quality = 80L)
+        public static Bitmap ProcessImage(Bitmap image, int maxWidth, int maxHeight, long quality = 100L)
         {
                 // Calculate the new dimensions while maintaining aspect ratio
                 var (newWidth, newHeight) = CalculateNewDimensions(image.Width, image.Height, maxWidth, maxHeight);

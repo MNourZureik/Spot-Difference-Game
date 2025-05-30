@@ -3,6 +3,7 @@ using SpotDifferenceGame.Constants;
 using SpotDifferenceGame.Enums;
 using SpotDifferenceGame.Utils;
 using System;
+using System.Diagnostics;
 using System.Drawing;
 using System.Drawing.Imaging;
 using System.IO;
@@ -20,6 +21,7 @@ namespace SpotDifferenceGame.GameUI
     {
         // private DispatcherTimer _timer;
         private int _timeLeft;
+        private bool _isGameEnd = false;
 
         private int _remainingAttempts = 0;
         private int _remainingDiffs = 0;
@@ -122,6 +124,9 @@ namespace SpotDifferenceGame.GameUI
         {
             (img1, img2) = compressImages(img1, img2);
 
+            Debug.Print(img1.Width.ToString());
+            Debug.Print(img2.Height.ToString());
+
             _algorithm = new Algorithm(img1, img2);
             _diffs = _algorithm.Regions.Count;
             _workingImg1 = img1;
@@ -212,12 +217,12 @@ namespace SpotDifferenceGame.GameUI
         }
         private void CompositionTarget_Rendering(object sender, EventArgs e)
         {
-            if (!_isTimerRunning) return;
+            if (!_isTimerRunning || _isGameEnd) return;
 
             var now = DateTime.Now;
             var elapsedFrames = (now - _lastFrameTime).TotalMilliseconds / (1000.0 / FramesPerSecond);
 
-            if (elapsedFrames >= 60)
+            if (elapsedFrames >= 60 && !_isGameEnd)
             {
                 _timeLeft--;
 
@@ -248,8 +253,9 @@ namespace SpotDifferenceGame.GameUI
 
         private void OnGameEnd(bool isWin)
         {
+            _isGameEnd = true;
             string message = isWin ? "You Win !" : "You Lose !";
-
+            _uiSoundPlayer.StopTick();
             var resultDialog = new GameResultDialog(message);
             bool? dialogResult = resultDialog.ShowDialog();
 
@@ -265,6 +271,7 @@ namespace SpotDifferenceGame.GameUI
                 // User clicked Exit
                 Application.Current.Shutdown();
             }
+
         }
 
         public void UpdateDisplay()
@@ -325,7 +332,8 @@ namespace SpotDifferenceGame.GameUI
         {
             txtTimeOrAttempts.Text = $"Attempts left : {_remainingAttempts} attempts";
         }
-       
+
+
         public void updateRemainingDiffs()
         {
             txtDiffs.Text = _remainingDiffs.ToString();
@@ -377,13 +385,6 @@ namespace SpotDifferenceGame.GameUI
             // Convert pixel coordinates to integer values
             int x = (int)Math.Round(pos.X);
             int y = (int)Math.Round(pos.Y);
-            System.Drawing.Point p1 = new System.Drawing.Point();
-            p1.X = (int)(x - img.Height / 5);
-            p1.Y = (int)(y - img.Height / 5);
-
-            System.Drawing.Point p2 = new System.Drawing.Point();
-            p2.X = (int)(x + img.Height / 5);
-            p2.Y = (int)(y + img.Height / 5);
 
             // Adjust based on actual image size and control scaling if needed
             int space = 5; // search radius around click
@@ -398,7 +399,10 @@ namespace SpotDifferenceGame.GameUI
                 
                 if (_remainingDiffs == 0)
                 {
-                    updateRemainingAttempts();
+                    if (Mode == GameModesEnum.AttemptsNumberMode)
+                    {
+                        updateRemainingAttempts();
+                    }
                     OnGameEnd(true);
                 }
             }
@@ -409,7 +413,7 @@ namespace SpotDifferenceGame.GameUI
                 if (_remainingAttempts > 0)
                 {
                     _remainingAttempts--;
-                    if (_remainingAttempts == 0)
+                    if (_remainingAttempts == 0 && _remainingDiffs > 0)
                     {
                         updateRemainingAttempts();
                         OnGameEnd(false);

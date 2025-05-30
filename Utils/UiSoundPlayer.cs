@@ -44,13 +44,13 @@ namespace SpotDifferenceGame.Utils
             _tickCts = new CancellationTokenSource();
             _= Task.Run(async () =>
             {
-                while (!_tickCts.IsCancellationRequested)
+                while (_tickCts != null && !_tickCts.IsCancellationRequested)
                 {
                     _tickReader.Position = 0; // rewind
                     _tickReader.Volume = EffectiveVolume(); // <== Update volume before each play
                     _tickOut.Play();
 
-                    while (_tickOut.PlaybackState == PlaybackState.Playing &&
+                    while (_tickOut != null && _tickOut.PlaybackState != null && _tickOut.PlaybackState == PlaybackState.Playing &&
                            !_tickCts.IsCancellationRequested)
                     {
                         _tickReader.Volume = EffectiveVolume(); // <== Live update
